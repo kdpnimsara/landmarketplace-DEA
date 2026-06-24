@@ -1,0 +1,13 @@
+package com.example.landmarketplace;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class LandmarketplaceApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(LandmarketplaceApplication.class, args);
+	}
+
+}
