@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Marketplace | Premium Properties in Sri Lanka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .hero-section {
+            background: linear-gradient(rgba(13, 110, 79, 0.85), rgba(13, 110, 79, 0.85)),
+            url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600') center/cover no-repeat;
+            color: #fff;
+            padding: 5rem 0 4rem;
+        }
+        .search-box { background: #fff; border-radius: .75rem; padding: 1.5rem; box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.15); }
+        .land-card { border: none; border-radius: .75rem; overflow: hidden; box-shadow: 0 .25rem .75rem rgba(0,0,0,.08); }
+        .land-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.12); }
+        .land-card img { height: 220px; object-fit: cover; }
+        .price-text { color: #0d6e4f; font-size: 1.25rem; font-weight: 700; }
+        .navbar-brand span { color: #ffc107; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">Land<span>Market</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-3">
+                <li class="nav-item">
+                    <a class="nav-link active" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#listings">Listings</a>
+                </li>
+
+                <div sec:authorize="hasRole('SELLER')">
+                    <a class="btn btn-warning btn-sm fw-semibold px-3" th:href="@{/lands/add}">
+                        <i class="bi bi-plus-circle"></i> Post New Land
+                    </a>
+                </div>
+
+                <div sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" style="display:inline">
+                        <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                    </form>
+                </div>
+
+                <div sec:authorize="isAnonymous()" class="d-flex gap-2">
+                    <a class="btn btn-outline-light btn-sm" th:href="@{/login}">
+                        <i class="bi bi-box-arrow-in-right"></i> Sign In
+                    </a>
+                    <a class="btn btn-warning btn-sm" th:href="@{/register}">
+                        <i class="bi bi-person-plus"></i> Sign Up
+                    </a>
+                </div>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <h1 class="display-5 fw-bold">Find Your Perfect Land</h1>
+                <p class="lead mb-0">Browse premium residential, commercial, and agricultural properties across Sri Lanka.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="search-box text-dark">
+                    <form th:action="@{/}" method="get">
+                        <div class="row g-3">
+                            <div class="col-md-6 col-lg-3">
+                                <label class="form-label small fw-semibold" for="location">Location</label>
+                                <input type="text" class="form-control" id="location" name="location" placeholder="Colombo, Kandy..." th:value="${location}">
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <label class="form-label small fw-semibold" for="landType">Land Type</label>
+                                <select class="form-select" id="landType" name="landType">
+                                    <option value="">All Types</option>
+                                    <option value="Residential" th:selected="${landType == 'Residential'}">Residential</option>
+                                    <option value="Commercial" th:selected="${landType == 'Commercial'}">Commercial</option>
+                                    <option value="Agriculture" th:selected="${landType == 'Agriculture'}">Agriculture</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-lg-2">
+                                <label class="form-label small fw-semibold" for="status">Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="">All Status</option>
+                                    <option value="AVAILABLE" th:selected="${status == 'AVAILABLE'}">Available</option>
+                                    <option value="SOLD" th:selected="${status == 'SOLD'}">Sold</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-lg-2">
+                                <label class="form-label small fw-semibold" for="sortPrice">Sort by Price</label>
+                                <select class="form-select" id="sortPrice" name="sortPrice">
+                                    <option value="">Default</option>
+                                    <option value="high" th:selected="${sortPrice == 'high'}">High to Low</option>
+                                    <option value="low" th:selected="${sortPrice == 'low'}">Low to High</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="bi bi-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container py-5" id="listings">
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <span th:text="${successMessage}">Success</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+            <h2 class="h3 mb-1">Land Listings</h2>
+            <p class="text-muted mb-0">Discover properties that match your needs</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <a th:href="@{/lands/export/csv}" class="btn btn-success btn-sm fw-semibold px-3">
+                <i class="bi bi-file-earmark-spreadsheet"></i> Download CSV Report
+            </a>
+            <span class="badge text-bg-light border" th:if="${page != null}">
+                <span th:text="${page.totalElements}">0</span> results
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-4" th:if="${lands != null and !#lists.isEmpty(lands)}">
+        <div class="col-md-6 col-lg-4" th:each="land : ${lands}">
+            <div class="card land-card h-100">
+                <img th:src="${#strings.isEmpty(land.imageUrl) ? 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600' : land.imageUrl}"
+                     onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600';"
+                     class="card-img-top" th:alt="${land.title}" style="object-fit: cover; height:220px; width:100%;">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <span class="badge" th:classappend="${land.status == 'AVAILABLE'} ? ' text-bg-success' : ' text-bg-danger'"
+                              th:text="${land.status}"></span>
+                        <span class="badge text-bg-secondary" th:text="${land.landType}"></span>
+                    </div>
+                    <h5 class="card-title" th:text="${land.title}">Land Title</h5>
+                    <p class="card-text text-muted mb-2">
+                        <i class="bi bi-geo-alt"></i>
+                        <span th:text="${land.location}">Colombo</span>
+                    </p>
+                    <p class="card-text text-muted mb-2">
+                        <i class="bi bi-telephone"></i>
+                        <span th:text="${land.contactNumber}">0771234567</span>
+                    </p>
+                    <p class="price-text mb-1" th:if="${land.price != null}">
+                        LKR <span th:text="${land.price != null ? land.price : '—'}">0</span>
+                    </p>
+                    <p class="small text-muted mb-3" th:if="${land.size != null and land.perchPrice != null}">
+                        <span th:text="${land.size != null ? land.size : '—'}">0</span> perches &middot;
+                        LKR <span th:text="${land.perchPrice != null ? land.perchPrice : '—'}">0</span>/perch
+                    </p>
+                    <a th:href="@{/lands/{id}(id=${land.id})}" class="btn btn-outline-success mt-auto">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center py-5" th:if="${lands == null or #lists.isEmpty(lands)}">
+        <div class="card border-0 shadow-sm mx-auto" style="max-width: 520px;">
+            <div class="card-body p-5">
+                <i class="bi bi-inbox display-4 text-muted"></i>
+                <h3 class="mt-3">No Lands Found</h3>
+                <p class="text-muted mb-4">Try changing your search filters or check back later for new listings.</p>
+                <a th:href="@{/}" class="btn btn-success">Clear Filters</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white py-4 mt-auto">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2026 Land Marketplace. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
