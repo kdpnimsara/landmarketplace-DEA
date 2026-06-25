@@ -4,6 +4,8 @@ import com.example.landmarketplace.repository.LandRepo;
 import org.springframework.stereotype.Service;
 import com.example.landmarketplace.entity.Land;
 
+import java.util.Optional;
+
 @Service
 public class LandService {
 
@@ -14,5 +16,8 @@ public class LandService {
     }
     public Land save(Land land) {
         return landRepo.save(land);
+    }
+    public Optional<Land> getLandById(Long id) {
+        return landRepo.findById(id);
     }
 }
