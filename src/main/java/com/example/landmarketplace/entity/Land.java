@@ -51,6 +51,18 @@ public class Land {
     @JsonIgnore
     private User owner;
 
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+        if (this.status == null) {
+            this.status = "AVAILABLE";
+        }
+    }
+}
+
+
 
 
 
