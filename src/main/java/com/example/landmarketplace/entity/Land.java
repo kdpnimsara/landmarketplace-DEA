@@ -26,6 +26,19 @@ public class Land {
     @Positive(message = "Price must be greater than zero")
     private Double price;
 
+    @Positive(message = "Perch price must be greater than zero")
+    private Double perchPrice;
+
+    private String landType;
+
+    @Positive(message = "Size must be greater than zero")
+    private Double size;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+
+
 
 
 
