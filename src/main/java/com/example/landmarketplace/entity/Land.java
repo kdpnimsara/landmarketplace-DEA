@@ -37,6 +37,13 @@ public class Land {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    private String imageUrl;
+
+    @NotBlank(message = "Contact number is required")
+    @Pattern(regexp = "0\\d{9}", message = "Enter a valid 10-digit Sri Lankan mobile number (e.g. 0771234567)")
+    private String contactNumber;
+
+
 
 
 
