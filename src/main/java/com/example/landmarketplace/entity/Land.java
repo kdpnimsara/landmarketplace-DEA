@@ -8,6 +8,16 @@ import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "lands")
+@Data
+public class Land {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+
 
 
 
