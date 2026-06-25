@@ -46,6 +46,12 @@ public class Land {
     private String status;
     private String postedBy;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    @JsonIgnore
+    private User owner;
+
+
 
 
 
