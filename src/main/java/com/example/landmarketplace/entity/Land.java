@@ -16,6 +16,17 @@ public class Land {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank(message = "Title is required")
+    private String title;
+
+    @NotBlank(message = "Location is required")
+    private String location;
+
+    @NotNull(message = "Price is required")
+    @Positive(message = "Price must be greater than zero")
+    private Double price;
+
+
 
 
 
