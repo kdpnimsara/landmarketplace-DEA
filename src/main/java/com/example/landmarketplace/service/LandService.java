@@ -2,6 +2,7 @@ package com.example.landmarketplace.service;
 
 import com.example.landmarketplace.repository.LandRepo;
 import org.springframework.stereotype.Service;
+import com.example.landmarketplace.entity.Land;
 
 @Service
 public class LandService {
@@ -10,5 +11,8 @@ public class LandService {
 
     public LandService(LandRepo landRepo) {
         this.landRepo = landRepo;
+    }
+    public Land save(Land land) {
+        return landRepo.save(land);
     }
 }
