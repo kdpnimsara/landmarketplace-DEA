@@ -51,5 +51,9 @@ public String adminDashboard(@RequestParam(required = false) String keyword,
 
     return "admin-dashboard";
 }
-
+@GetMapping("/lands/add")
+public String showAddLandForm(Model model) {
+    model.addAttribute("land", new Land());
+    return "add-land";
+}
  */
