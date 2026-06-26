@@ -79,5 +79,34 @@ public class LandController {
         landService.save(land);
         return "redirect:/?success=true";
     }
+    @GetMapping("/lands/export/csv")
+    public void exportToCSV(HttpServletResponse response) throws IOException {
+        response.setContentType("text/csv");
+        response.setHeader("Content-Disposition", "attachment; filename=lands_report.csv");
+
+        Pageable wholesale = PageRequest.of(0, 1000, Sort.by(Sort.Direction.DESC, "id"));
+        List<Land> lands = landService.findAll(wholesale).getContent();
+        PrintWriter writer = response.getWriter();
+
+        writer.println("ID,Title,Location,Price,Size,Status");
+
+        for (Land land : lands) {
+            writer.println(String.format("%d,%s,%s,%.2f,%.2f,%s",
+                    land.getId(),
+                    land.getTitle() != null ? land.getTitle().replace(",", " ") : "",
+                    land.getLocation() != null ? land.getLocation().replace(",", " ") : "",
+                    land.getPrice() != null ? land.getPrice() : 0.0,
+                    land.getSize() != null ? land.getSize() : 0.0,
+                    land.getStatus() != null ? land.getStatus() : ""
+            ));
+        }
+        writer.flush();
+        writer.close();
+    }
+
+
+
+
+
 
  */
