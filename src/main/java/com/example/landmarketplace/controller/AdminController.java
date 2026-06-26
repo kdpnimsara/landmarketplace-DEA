@@ -1,9 +1,15 @@
 package com.example.landmarketplace.controller;
 
-import com.example.landmarketplace.repository.LandRepo;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.*;
 /*
+import com.example.landmarketplace.entity.Land;
+import com.example.landmarketplace.repository.LandRepo;
+import com.example.landmarketplace.repository.UserRepository;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
@@ -15,48 +21,37 @@ public class AdminController {
         this.landRepo = landRepo;
         this.userRepository = userRepository;
     }
-}
-@GetMapping("/dashboard")
-public String adminDashboard(@RequestParam(required = false) String keyword,
-                             @RequestParam(required = false) String status,
-                             Model model) {
-    model.addAttribute("totalLands", landRepo.count());
-    model.addAttribute("totalUsers", userRepository.count());
 
-    model.addAttribute("lands", landRepo.findAll());
+    // Dashboard එක පෙන්වීම සහ Filtering
+    @GetMapping("/dashboard")
+    public String adminDashboard(@RequestParam(required = false) String keyword,
+                                 @RequestParam(required = false) String status,
+                                 Model model) {
+        model.addAttribute("totalLands", landRepo.count());
+        model.addAttribute("totalUsers", userRepository.count());
 
-    return "admin-dashboard";
-}
-@GetMapping("/dashboard")
-public String adminDashboard(@RequestParam(required = false) String keyword,
-                             @RequestParam(required = false) String status,
-                             Model model) {
-    model.addAttribute("totalLands", landRepo.count());
-    model.addAttribute("totalUsers", userRepository.count());
+        List<Land> allLands = landRepo.findAll();
+        List<Land> filteredLands = allLands.stream().filter(land -> {
+            boolean matchesKeyword = (keyword == null || keyword.isEmpty()) ||
+                    (land.getTitle() != null && land.getTitle().toLowerCase().contains(keyword.toLowerCase()));
+            boolean matchesStatus = (status == null || status.isEmpty()) ||
+                    status.equalsIgnoreCase(land.getStatus());
+            return matchesKeyword && matchesStatus;
+        }).collect(Collectors.toList());
 
-    List<Land> allLands = landRepo.findAll();
+        model.addAttribute("lands", filteredLands);
+        return "admin-dashboard";
+    }
 
-    List<Land> filteredLands = allLands.stream().filter(land -> {
-        boolean matchesKeyword = (keyword == null || keyword.isEmpty()) ||
-                (land.getTitle() != null &&
-                        land.getTitle().toLowerCase().contains(keyword.toLowerCase()));
 
-        boolean matchesStatus = (status == null || status.isEmpty()) ||
-                status.equalsIgnoreCase(land.getStatus());
+    @GetMapping("/lands/add")
+    public String showAddLandForm(Model model) {
+        model.addAttribute("land", new Land());
+        return "add-land";
+    }
 
-        return matchesKeyword && matchesStatus;
-    }).collect(Collectors.toList());
 
-    model.addAttribute("lands", filteredLands);
-
-    return "admin-dashboard";
-}
-@GetMapping("/lands/add")
-public String showAddLandForm(Model model) {
-    model.addAttribute("land", new Land());
-    return "add-land";
-}
-@PostMapping("/lands/save")
+    @PostMapping("/lands/save")
     public String saveLand(@ModelAttribute Land land) {
         if (land.getStatus() == null || land.getStatus().isEmpty()) {
             land.setStatus("AVAILABLE");
@@ -64,7 +59,10 @@ public String showAddLandForm(Model model) {
         landRepo.save(land);
         return "redirect:/admin/dashboard";
     }
-@PostMapping("/lands/status/{id}")
+
+    Implement land save functionality
+
+    @PostMapping("/lands/status/{id}")
     public String toggleStatus(@PathVariable Long id) {
         Land land = landRepo.findById(id).orElseThrow();
         String currentStatus = (land.getStatus() == null) ? "AVAILABLE" : land.getStatus();
@@ -73,9 +71,5 @@ public String showAddLandForm(Model model) {
         return "redirect:/admin/dashboard";
     }
 }
-
-
-
-
 
  */
