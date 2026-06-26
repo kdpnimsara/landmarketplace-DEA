@@ -20,4 +20,7 @@ public class LandService {
     public Optional<Land> getLandById(Long id) {
         return landRepo.findById(id);
     }
+    public void deleteLand(Long id) {
+        landRepo.deleteById(id);
+    }
 }
