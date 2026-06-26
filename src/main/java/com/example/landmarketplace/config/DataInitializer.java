@@ -26,6 +26,16 @@ if (userRepository.count() == 0) {
                 userRepository.save(seller);
                 System.out.println("Demo seller created — username: seller, password: seller123");
             }
+            if (userRepository.findByUsername("admin").isEmpty()) {
+                User admin = new User();
+                admin.setUsername("admin");
+                admin.setPassword(passwordEncoder.encode("admin123"));
+                admin.setRole("ROLE_ADMIN");
+                userRepository.save(admin);
+                System.out.println("✅ Admin created — username: admin, password: admin123");
+            }
+
+
 
 
 
