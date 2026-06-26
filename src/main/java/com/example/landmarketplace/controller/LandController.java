@@ -1,12 +1,28 @@
 package com.example.landmarketplace.controller;
 
 import com.example.landmarketplace.entity.Land;
-//import com.example.landmarketplace.service.LandService;
+import com.example.landmarketplace.service.LandService;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.Comparator;
+import java.util.Collections;
 
-
-
-/*
 @Controller
 @RequestMapping
 public class LandController {
@@ -16,10 +32,8 @@ public class LandController {
     public LandController(LandService landService) {
         this.landService = landService;
     }
-*/
 
-/*
- @GetMapping("/")
+    @GetMapping("/")
     public String getAllLands(
             @RequestParam(required = false) String location,
             @RequestParam(required = false) String landType,
@@ -62,12 +76,6 @@ public class LandController {
         return "add-land";
     }
 
-   @GetMapping("/lands/add")
-    public String showAddLandForm(Model model) {
-        model.addAttribute("land", new Land());
-        return "add-land";
-    }
-
     @PostMapping("/lands/add")
     public String addLand(@Valid @ModelAttribute("land") Land land,
                           BindingResult result,
@@ -79,6 +87,7 @@ public class LandController {
         landService.save(land);
         return "redirect:/?success=true";
     }
+
     @GetMapping("/lands/export/csv")
     public void exportToCSV(HttpServletResponse response) throws IOException {
         response.setContentType("text/csv");
@@ -104,9 +113,13 @@ public class LandController {
         writer.close();
     }
 
-
-
-
-
-
- */
+    @GetMapping("/lands/{id}")
+    public String getLandDetails(@PathVariable Long id, Model model) {
+        return landService.getLandById(id)
+                .map(land -> {
+                    model.addAttribute("land", land);
+                    return "land-details";
+                })
+                .orElse("redirect:/?notfound=true");
+    }
+}
