@@ -1,6 +1,5 @@
 package com.example.landmarketplace.controller;
 
-/*
 import com.example.landmarketplace.entity.Land;
 import com.example.landmarketplace.repository.LandRepo;
 import com.example.landmarketplace.repository.UserRepository;
@@ -22,7 +21,7 @@ public class AdminController {
         this.userRepository = userRepository;
     }
 
-    // Dashboard එක පෙන්වීම සහ Filtering
+
     @GetMapping("/dashboard")
     public String adminDashboard(@RequestParam(required = false) String keyword,
                                  @RequestParam(required = false) String status,
@@ -60,7 +59,11 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
-    Implement land save functionality
+    @PostMapping("/lands/delete/{id}")
+    public String deleteLand(@PathVariable Long id) {
+        landRepo.deleteById(id);
+        return "redirect:/admin/dashboard";
+    }
 
     @PostMapping("/lands/status/{id}")
     public String toggleStatus(@PathVariable Long id) {
@@ -71,5 +74,3 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 }
-
- */
