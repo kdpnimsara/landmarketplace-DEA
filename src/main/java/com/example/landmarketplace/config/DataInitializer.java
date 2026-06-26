@@ -34,6 +34,14 @@ if (userRepository.count() == 0) {
                 userRepository.save(admin);
                 System.out.println("✅ Admin created — username: admin, password: admin123");
             }
+             if (landRepo.count() == 0) {
+
+                String[] locations = {"Colombo", "Gampaha", "Kandy", "Kurunegala", "Negombo", "Galle", "Matara", "Kalutara"};
+                String[] types = {"Residential", "Commercial", "Agriculture", "Bare Land"};
+                String[] prefixes = {"077", "071", "070", "076", "075", "072", "078"};
+                String[] imageUrls = {
+
+
 
 
 
