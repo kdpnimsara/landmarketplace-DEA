@@ -56,5 +56,15 @@ public String showAddLandForm(Model model) {
     model.addAttribute("land", new Land());
     return "add-land";
 }
+@PostMapping("/lands/save")
+    public String saveLand(@ModelAttribute Land land) {
+        if (land.getStatus() == null || land.getStatus().isEmpty()) {
+            land.setStatus("AVAILABLE");
+        }
+        landRepo.save(land);
+        return "redirect:/admin/dashboard";
+    }
+
+
 
  */
