@@ -1,6 +1,6 @@
 package com.example.landmarketplace.controller;
 
-/*
+
 import com.example.landmarketplace.entity.User;
 import com.example.landmarketplace.repository.UserRepository;
 import org.springframework.http.HttpStatus;
@@ -78,4 +78,3 @@ public class AuthController {
     }
 }
 
- */
