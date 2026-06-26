@@ -18,5 +18,15 @@ public class DataInitializer {
         };
     }
 }
+if (userRepository.count() == 0) {
+                User seller = new User();
+                seller.setUsername("seller");
+                seller.setPassword(passwordEncoder.encode("seller123"));
+                seller.setRole("ROLE_SELLER");
+                userRepository.save(seller);
+                System.out.println("Demo seller created — username: seller, password: seller123");
+            }
+
+
 
  */
