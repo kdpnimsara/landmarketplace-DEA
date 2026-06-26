@@ -64,6 +64,17 @@ public String showAddLandForm(Model model) {
         landRepo.save(land);
         return "redirect:/admin/dashboard";
     }
+@PostMapping("/lands/status/{id}")
+    public String toggleStatus(@PathVariable Long id) {
+        Land land = landRepo.findById(id).orElseThrow();
+        String currentStatus = (land.getStatus() == null) ? "AVAILABLE" : land.getStatus();
+        land.setStatus("AVAILABLE".equalsIgnoreCase(currentStatus) ? "SOLD" : "AVAILABLE");
+        landRepo.save(land);
+        return "redirect:/admin/dashboard";
+    }
+}
+
+
 
 
 
