@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post New Land | Land Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#0d6e4f',
+                            600: '#0a5a40',
+                            700: '#084632',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-emerald-50/30 to-slate-100">
+
+<!-- Navbar -->
+<nav class="bg-brand-500 shadow-lg sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <a href="/" class="text-white font-bold text-xl tracking-tight">
+                Land<span class="text-amber-400">Market</span>
+            </a>
+            <a href="/"
+               class="inline-flex items-center gap-2 text-emerald-100 hover:text-white text-sm font-medium transition-colors">
+                <i class="bi bi-arrow-left"></i> Back to Listings
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-500 text-white text-2xl shadow-lg mb-4">
+            <i class="bi bi-plus-lg"></i>
+        </div>
+        <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Post a New Land Listing</h1>
+        <p class="mt-2 text-slate-500">Fill in the details below to publish your property on the marketplace.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+        <form th:action="@{/lands/add}" th:object="${land}" method="post" class="p-6 sm:p-8 space-y-6">
+
+            <!-- Global validation summary -->
+            <div th:if="${#fields.hasAnyErrors()}"
+                 class="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-red-700">
+                <p class="font-semibold flex items-center gap-2 mb-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Please fix the following errors:
+                </p>
+                <ul class="list-disc list-inside text-sm space-y-1">
+                    <li th:each="err : ${#fields.allErrors()}" th:text="${err}">Error message</li>
+                </ul>
+            </div>
+
+            <!-- Title -->
+            <div>
+                <label for="title" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                    Title <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="title" th:field="*{title}"
+                       placeholder="e.g. Premium 25 Perch Residential Land in Colombo"
+                       th:classappend="${#fields.hasErrors('title')} ? 'border-red-400 ring-red-100' : 'border-slate-200'"
+                       class="w-full rounded-xl border px-4 py-3 text-slate-800 placeholder-slate-400
+                              focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"/>
+                <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}"
+                   class="mt-1.5 text-sm text-red-600 flex items-center gap-1">
+                    <i class="bi bi-x-circle"></i>
+                </p>
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label for="location" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                    Location <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="location" th:field="*{location}"
+                       placeholder="e.g. Colombo, Kandy, Galle"
+                       th:classappend="${#fields.hasErrors('location')} ? 'border-red-400 ring-red-100' : 'border-slate-200'"
+                       class="w-full rounded-xl border px-4 py-3 text-slate-800 placeholder-slate-400
+                              focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"/>
+                <p th:if="${#fields.hasErrors('location')}" th:errors="*{location}"
+                   class="mt-1.5 text-sm text-red-600"></p>
+            </div>
+
+            <!-- Price & Contact Number -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label for="price" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Total Price (LKR) <span class="text-red-500">*</span>
+                    </label>
+                    <input type="number" id="price" th:field="*{price}" step="0.01" min="0"
+                           placeholder="5000000"
+                           th:classappend="${#fields.hasErrors('price')} ? 'border-red-400' : 'border-slate-200'"
+                           class="w-full rounded-xl border px-4 py-3 text-slate-800 placeholder-slate-400
+                                  focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"/>
+                    <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}"
+                       class="mt-1.5 text-sm text-red-600"></p>
+                </div>
+                <div>
+                    <label for="contactNumber" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Contact Number <span class="text-red-500">*</span>
+                    </label>
+                    <input type="tel" id="contactNumber" th:field="*{contactNumber}"
+                           placeholder="0771234567"
+                           th:classappend="${#fields.hasErrors('contactNumber')} ? 'border-red-400' : 'border-slate-200'"
+                           class="w-full rounded-xl border px-4 py-3 text-slate-800 placeholder-slate-400
+                                  focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"/>
+                    <p th:if="${#fields.hasErrors('contactNumber')}" th:errors="*{contactNumber}"
+                       class="mt-1.5 text-sm text-red-600"></p>
+                </div>
+            </div>
+
+            <!-- Land Type & Size -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label for="landType" class="block text-sm font-semibold text-slate-700 mb-1.5">Land Type</label>
+                    <select id="landType" th:field="*{landType}"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-800
+                                   focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                        <option value="">Select type</option>
+                        <option value="Residential">Residential</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Agriculture">Agriculture</option>
+                        <option value="Bare Land">Bare Land</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="size" class="block text-sm font-semibold text-slate-700 mb-1.5">Size (Perches)</label>
+                    <input type="number" id="size" th:field="*{size}" step="0.1" min="0"
+                           placeholder="25"
+                           th:classappend="${#fields.hasErrors('size')} ? 'border-red-400' : 'border-slate-200'"
+                           class="w-full rounded-xl border px-4 py-3 text-slate-800 placeholder-slate-400
+                                  focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"/>
+                    <p th:if="${#fields.hasErrors('size')}" th:errors="*{size}"
+                       class="mt-1.5 text-sm text-red-600"></p>
+                </div>
+            </div>
+
+            <!-- Perch Price -->
+            <div>
+                <label for="perchPrice" class="block text-sm font-semibold text-slate-700 mb-1.5">Price per Perch (LKR)</label>
+                <input type="number" id="perchPrice" th:field="*{perchPrice}" step="0.01" min="0"
+                       placeholder="200000"
+                       th:classappend="${#fields.hasErrors('perchPrice')} ? 'border-red-400' : 'border-slate-200'"
+                       class="w-full rounded-xl border px-4 py-3 text-slate-800 placeholder-slate-400
+                              focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"/>
+                <p th:if="${#fields.hasErrors('perchPrice')}" th:errors="*{perchPrice}"
+                   class="mt-1.5 text-sm text-red-600"></p>
+            </div>
+
+            <!-- Image URL -->
+            <div>
+                <label for="imageUrl" class="block text-sm font-semibold text-slate-700 mb-1.5">Image URL</label>
+                <input type="url" id="imageUrl" th:field="*{imageUrl}"
+                       placeholder="https://images.unsplash.com/photo-..."
+                       class="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-800 placeholder-slate-400
+                              focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"/>
+                <p class="mt-1 text-xs text-slate-400">Optional. Paste a direct link to a land or property photo.</p>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label for="description" class="block text-sm font-semibold text-slate-700 mb-1.5">Description</label>
+                <textarea id="description" th:field="*{description}" rows="4"
+                          placeholder="Describe the property, nearby amenities, road access, deed status..."
+                          class="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-800 placeholder-slate-400
+                                 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition resize-none"></textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button type="submit"
+                        class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500
+                               hover:bg-brand-600 text-white font-semibold px-6 py-3.5 shadow-lg
+                               shadow-brand-500/25 transition-all hover:shadow-xl hover:-translate-y-0.5">
+                    <i class="bi bi-check-circle"></i> Publish Listing
+                </button>
+                <a href="/"
+                   class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200
+                          bg-white hover:bg-slate-50 text-slate-600 font-semibold px-6 py-3.5 transition">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer class="text-center text-slate-400 text-sm py-8">
+    &copy; 2026 Land Marketplace. All rights reserved.
+</footer>
+
+</body>
+</html>
