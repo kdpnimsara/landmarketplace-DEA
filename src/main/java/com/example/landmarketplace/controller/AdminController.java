@@ -27,5 +27,29 @@ public String adminDashboard(@RequestParam(required = false) String keyword,
 
     return "admin-dashboard";
 }
+@GetMapping("/dashboard")
+public String adminDashboard(@RequestParam(required = false) String keyword,
+                             @RequestParam(required = false) String status,
+                             Model model) {
+    model.addAttribute("totalLands", landRepo.count());
+    model.addAttribute("totalUsers", userRepository.count());
+
+    List<Land> allLands = landRepo.findAll();
+
+    List<Land> filteredLands = allLands.stream().filter(land -> {
+        boolean matchesKeyword = (keyword == null || keyword.isEmpty()) ||
+                (land.getTitle() != null &&
+                        land.getTitle().toLowerCase().contains(keyword.toLowerCase()));
+
+        boolean matchesStatus = (status == null || status.isEmpty()) ||
+                status.equalsIgnoreCase(land.getStatus());
+
+        return matchesKeyword && matchesStatus;
+    }).collect(Collectors.toList());
+
+    model.addAttribute("lands", filteredLands);
+
+    return "admin-dashboard";
+}
 
  */
