@@ -16,5 +16,16 @@ public class AdminController {
         this.userRepository = userRepository;
     }
 }
+@GetMapping("/dashboard")
+public String adminDashboard(@RequestParam(required = false) String keyword,
+                             @RequestParam(required = false) String status,
+                             Model model) {
+    model.addAttribute("totalLands", landRepo.count());
+    model.addAttribute("totalUsers", userRepository.count());
+
+    model.addAttribute("lands", landRepo.findAll());
+
+    return "admin-dashboard";
+}
 
  */
