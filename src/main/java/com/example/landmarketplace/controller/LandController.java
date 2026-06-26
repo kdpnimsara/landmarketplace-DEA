@@ -62,4 +62,22 @@ public class LandController {
         return "add-land";
     }
 
+   @GetMapping("/lands/add")
+    public String showAddLandForm(Model model) {
+        model.addAttribute("land", new Land());
+        return "add-land";
+    }
+
+    @PostMapping("/lands/add")
+    public String addLand(@Valid @ModelAttribute("land") Land land,
+                          BindingResult result,
+                          @AuthenticationPrincipal UserDetails userDetails,
+                          Model model) {
+        if (result.hasErrors()) {
+            return "add-land";
+        }
+        landService.save(land);
+        return "redirect:/?success=true";
+    }
+
  */
