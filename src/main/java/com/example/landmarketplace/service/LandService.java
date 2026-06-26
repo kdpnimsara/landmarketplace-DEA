@@ -2,6 +2,9 @@ package com.example.landmarketplace.service;
 
 import com.example.landmarketplace.entity.Land;
 import com.example.landmarketplace.repository.LandRepo;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -23,4 +26,8 @@ public class LandService {
     public void deleteLand(Long id) {
         landRepo.deleteById(id);
     }
+    public Page<Land> findAll(Pageable pageable) {
+        return landRepo.findAll(pageable);
+    }
+
 }
