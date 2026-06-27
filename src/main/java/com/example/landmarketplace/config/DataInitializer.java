@@ -83,6 +83,15 @@ if (userRepository.count() == 0) {
                     "https://images.unsplash.com/photo-1560448075-cbc630bb9323?w=600",
                     "https://images.unsplash.com/photo-1576947478169-3534b0778ea8?w=600",
                     "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600",
+                     "https://images.unsplash.com/photo-1480070718552-6c0f8d0b0f5a?w=600",
+                    "https://images.unsplash.com/photo-1439867769840-56d257a702de?w=600",
+                    "https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=600",
+                    "https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=600",
+                    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c68fb0?w=600",
+                    "https://images.unsplash.com/photo-1600573472552-8b3559d3112a?w=600",
+                    "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=600"
+
 
 
 
