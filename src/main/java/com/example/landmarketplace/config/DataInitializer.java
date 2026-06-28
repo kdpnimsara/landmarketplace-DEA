@@ -121,6 +121,13 @@ for (int i = 1; i <= 50; i++) {
 
     landRepo.save(land);
 }
+  System.out.println(" SUCCESS: 50 Advanced Lands inserted automatically!");
+            } else {
+                System.out.println("ℹ Database already has data. Skipping auto-initialization.");
+            }
+        };
+    }
+}
 
 
 
