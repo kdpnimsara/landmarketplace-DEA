@@ -1,6 +1,6 @@
 package com.example.landmarketplace.config;
 
-/*
+
 import com.example.landmarketplace.service.CustomUserDetailsService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -106,6 +106,6 @@ public class SecurityConfig {
         }
     }
 }
-*/
+
 
 
