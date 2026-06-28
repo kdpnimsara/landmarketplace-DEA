@@ -91,6 +91,36 @@ if (userRepository.count() == 0) {
                     "https://images.unsplash.com/photo-1600210492486-724fe5c68fb0?w=600",
                     "https://images.unsplash.com/photo-1600573472552-8b3559d3112a?w=600",
                     "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=600"
+                };
+                Random random = new Random();
+System.out.println("⏳ Generating 50 HIGHLY ADVANCED mock lands into the database...");
+
+for (int i = 1; i <= 50; i++) {
+    Land land = new Land();
+
+    String loc = locations[random.nextInt(locations.length)];
+    String type = types[random.nextInt(types.length)];
+
+    double size = 10 + random.nextInt(40); // Land size: 10 - 50 perches
+    double perchPrice = 200000 + (random.nextInt(8) * 100000); // Price per perch: LKR 200,000 - 900,000
+    double totalPrice = size * perchPrice;
+
+    land.setTitle("Premium " + (int) size + " Perch " + type + " Land in " + loc);
+    land.setLocation(loc);
+    land.setPrice(totalPrice);
+    land.setPerchPrice(perchPrice);
+    land.setLandType(type);
+    land.setSize(size);
+
+    land.setDescription("Highly valuable " + type.toLowerCase() + " property located in " + loc +
+            ". Clear deeds, " + (5 + random.nextInt(15)) + " mins to the main town. Perfect investment opportunity.");
+
+    land.setContactNumber(prefixes[i % prefixes.length] + String.format("%07d", 1234567 + i));
+    land.setImageUrl(imageUrls[(i - 1) % imageUrls.length]);
+    land.setStatus(random.nextDouble() > 0.15 ? "AVAILABLE" : "SOLD");
+
+    landRepo.save(land);
+}
 
 
 
