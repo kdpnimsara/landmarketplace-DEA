@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Land Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f7f6; }
+        .details-container { max-width: 950px; margin-top: 40px; margin-bottom: 50px; }
+        .card { border: none; border-radius: 25px; background: #ffffff; }
+
+        .image-wrapper {
+            width: 100%; height: 400px;
+            overflow: hidden; border-radius: 20px;
+            background-color: #e9ecef;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        .text-primary { color: #2e7d32 !important; }
+        .btn-primary { background-color: #2e7d32; border: none; }
+        .btn-primary:hover { background-color: #1b5e20; }
+        .bg-custom-light { background-color: #e8f5e9; border-radius: 15px; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container details-container">
+    <div class="card p-4 shadow" th:if="${land != null}">
+
+        <div class="image-wrapper">
+            <img th:if="${land.imageUrl != null and !#strings.isEmpty(land.imageUrl)}"
+                 th:src="${land.imageUrl}"
+                 alt="Land Image"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200';" />
+
+            <span th:unless="${land.imageUrl != null and !#strings.isEmpty(land.imageUrl)}"
+                  class="text-muted">No Image Available</span>
+        </div>
+
+        <h2 class="text-primary fw-bold" th:text="${land.title}">Land Title</h2>
+        <hr>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-6">
+                <p><strong>📍 Location:</strong> <span th:text="${land.location}"></span></p>
+                <p><strong>📏 Size:</strong> <span th:text="${land.size} + ' Perches'"></span></p>
+                <p><strong>🏗️ Type:</strong> <span class="badge bg-success" th:text="${land.landType}"></span></p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>💰 Price:</strong> <span class="text-success fw-bold fs-4" th:text="'Rs. ' + ${land.price}"></span></p>
+                <p><strong>💵 Perch Price:</strong> <span th:text="'Rs. ' + ${land.perchPrice}"></span></p>
+                <p><strong>📞 Contact:</strong>
+                    <a th:href="'tel:' + ${land.contactNumber}" class="btn btn-primary btn-sm px-4" th:text="${land.contactNumber}">Call Now</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-4 bg-custom-light">
+            <h5 class="fw-bold text-success"><i class="bi bi-info-circle"></i> Description</h5>
+            <p class="text-muted" th:text="${land.description}"></p>
+        </div>
+
+        <div class="mt-4">
+            <a th:href="@{/}" class="btn btn-outline-secondary px-4">← Back to Home</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
