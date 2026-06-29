@@ -122,4 +122,13 @@ public class LandController {
                 })
                 .orElse("redirect:/?notfound=true");
     }
+
+
+    @GetMapping("/api/lands")
+    @ResponseBody
+    public List<Land> getLandsApi() {
+        return landService.findAll(Pageable.unpaged()).getContent();
+    }
+
+
 }
