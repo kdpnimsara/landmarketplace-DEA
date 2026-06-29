@@ -1,0 +1,31 @@
+{
+  "info": {
+    "_postman_id": "34181f67-a373-437d-a87b-9a40d8aade65",
+    "name": "LandMarketplace",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54227065",
+    "_collection_link": "https://go.postman.co/collection/54227065-34181f67-a373-437d-a87b-9a40d8aade65?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Lands API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/lands",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "api",
+            "lands"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
