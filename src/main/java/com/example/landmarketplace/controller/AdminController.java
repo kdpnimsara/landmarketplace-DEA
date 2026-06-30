@@ -57,6 +57,7 @@ public class AdminController {
         }
         landRepo.save(land);
         return "redirect:/admin/dashboard";
+
     }
 
     @PostMapping("/lands/delete/{id}")
