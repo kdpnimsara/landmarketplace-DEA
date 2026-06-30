@@ -52,14 +52,21 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/admin/**"))
+
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
                 .authorizeHttpRequests(auth -> auth
+                        // Public Pages
                         .requestMatchers("/", "/index", "/auth/register", "/register", "/login", "/logout").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/img/**", "/webjars/**", "/favicon.ico").permitAll()
+
+
+                        .requestMatchers("/api/**").permitAll()
+
+                        // Web Pages Security
                         .requestMatchers("/lands/add").hasAnyRole("SELLER", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/lands/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/lands/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
+
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -79,6 +86,7 @@ public class SecurityConfig {
                 );
 
         return http.build();
+
     }
     @Bean
     public AuthenticationSuccessHandler customAuthenticationSuccessHandler() {
