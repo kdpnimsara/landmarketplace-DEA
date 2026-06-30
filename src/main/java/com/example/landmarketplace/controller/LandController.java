@@ -5,12 +5,14 @@ import com.example.landmarketplace.service.LandService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.*;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -53,7 +55,9 @@ public class LandController {
 
         if ("price".equalsIgnoreCase(sort[0])) {
             Comparator<Land> cmp = Comparator.comparing(l -> l.getPrice() == null ? 0.0 : l.getPrice());
-            if (direction == Sort.Direction.DESC) cmp = cmp.reversed();
+            if (direction == Sort.Direction.DESC) {
+                cmp = cmp.reversed();
+            }
             filtered.sort(cmp);
         }
 
@@ -73,31 +77,52 @@ public class LandController {
     }
 
     @PostMapping("/lands/add")
-    public String addLand(@Valid @ModelAttribute("land") Land land, BindingResult result, @AuthenticationPrincipal UserDetails userDetails) {
-        if (result.hasErrors()) return "add-land";
+    public String addLand(@Valid @ModelAttribute("land") Land land,
+                          BindingResult result,
+                          RedirectAttributes redirectAttributes) {
+
+        if (result.hasErrors()) {
+            return "add-land";
+        }
+
         landService.save(land);
-        return "redirect:/?success=true";
+
+
+        redirectAttributes.addFlashAttribute("successMessage", "Land added successfully!");
+
+        return "redirect:/";
     }
 
     @GetMapping("/lands/{id}")
     public String getLandDetails(@PathVariable Long id, Model model) {
-        return landService.getLandById(id).map(land -> {
-            model.addAttribute("land", land);
-            return "land-details";
-        }).orElse("redirect:/?notfound=true");
+        return landService.getLandById(id)
+                .map(land -> {
+                    model.addAttribute("land", land);
+                    return "land-details";
+                })
+                .orElse("redirect:/?notfound=true");
     }
 
     @GetMapping("/lands/export/csv")
     public void exportToCSV(HttpServletResponse response) throws IOException {
         response.setContentType("text/csv");
         response.setHeader("Content-Disposition", "attachment; filename=lands_report.csv");
-        List<Land> lands = landService.findAll(PageRequest.of(0, 1000, Sort.by(Sort.Direction.DESC, "id"))).getContent();
+
+        Pageable wholesale = PageRequest.of(0, 1000, Sort.by(Sort.Direction.DESC, "id"));
+        List<Land> lands = landService.findAll(wholesale).getContent();
         PrintWriter writer = response.getWriter();
+
         writer.println("ID,Title,Location,Price,Size,Status");
+
         for (Land land : lands) {
-            writer.println(String.format("%d,%s,%s,%.2f,%.2f,%s", land.getId(),
-                    land.getTitle().replace(",", " "), land.getLocation().replace(",", " "),
-                    land.getPrice(), land.getSize(), land.getStatus()));
+            writer.println(String.format("%d,%s,%s,%.2f,%.2f,%s",
+                    land.getId(),
+                    land.getTitle() != null ? land.getTitle().replace(",", " ") : "",
+                    land.getLocation() != null ? land.getLocation().replace(",", " ") : "",
+                    land.getPrice() != null ? land.getPrice() : 0.0,
+                    land.getSize() != null ? land.getSize() : 0.0,
+                    land.getStatus() != null ? land.getStatus() : ""
+            ));
         }
         writer.flush();
         writer.close();
@@ -115,14 +140,36 @@ public class LandController {
 
     @PostMapping("/api/lands/save")
     @ResponseBody
-    public Land addLandApi(@RequestBody Land land) {
-        return landService.save(land);
+    public ResponseEntity<?> addLandApi(@Valid @RequestBody Land land, BindingResult result) {
+        if (result.hasErrors()) {
+            return ResponseEntity.badRequest().body("Validation Error: " +
+                    result.getAllErrors().stream().map(e -> e.getDefaultMessage()).collect(Collectors.joining(", ")));
+        }
+        try {
+            return ResponseEntity.ok(landService.save(land));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error: " + e.getMessage());
+        }
     }
 
     @DeleteMapping("/api/lands/{id}")
     @ResponseBody
-    public String deleteLandApi(@PathVariable Long id) {
-        landService.deleteLand(id);
-        return "Land deleted successfully";
+    public ResponseEntity<String> deleteLandApi(@PathVariable Long id) {
+        try {
+            landService.deleteLand(id);
+            return ResponseEntity.ok("Land deleted successfully");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error: Could not delete land");
+        }
+    }
+
+    @GetMapping("/api/lands/search")
+    @ResponseBody
+    public List<Land> searchLandsApi(@RequestParam(required = false) String location,
+                                     @RequestParam(required = false) String type) {
+        return landService.findAll(Pageable.unpaged()).getContent().stream()
+                .filter(l -> location == null || (l.getLocation() != null && l.getLocation().equalsIgnoreCase(location)))
+                .filter(l -> type == null || (l.getLandType() != null && l.getLandType().equalsIgnoreCase(type)))
+                .collect(Collectors.toList());
     }
 }

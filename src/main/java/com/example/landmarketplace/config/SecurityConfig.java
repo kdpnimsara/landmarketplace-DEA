@@ -1,6 +1,5 @@
 package com.example.landmarketplace.config;
 
-
 import com.example.landmarketplace.service.CustomUserDetailsService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,7 +25,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -48,25 +46,20 @@ public class SecurityConfig {
         auth.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
         return auth.build();
     }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
+                // මෙන්න මේ පේළිය වෙනස් කළා (API සහ Admin යන දෙකටම CSRF ignore කළා)
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/admin/**"))
                 .authorizeHttpRequests(auth -> auth
-                        // Public Pages
                         .requestMatchers("/", "/index", "/auth/register", "/register", "/login", "/logout").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/img/**", "/webjars/**", "/favicon.ico").permitAll()
-
-
-                        .requestMatchers("/api/**").permitAll()
-
-                        // Web Pages Security
                         .requestMatchers("/lands/add").hasAnyRole("SELLER", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/lands/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/lands/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -86,8 +79,8 @@ public class SecurityConfig {
                 );
 
         return http.build();
-
     }
+
     @Bean
     public AuthenticationSuccessHandler customAuthenticationSuccessHandler() {
         return new CustomAuthenticationSuccessHandler();
@@ -105,6 +98,7 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
+
     private static class CustomAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
         @Override
         public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
@@ -114,6 +108,3 @@ public class SecurityConfig {
         }
     }
 }
-
-
-
